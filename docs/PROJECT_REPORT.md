@@ -216,7 +216,7 @@ python -m unittest discover -v
 
 Repository: [MrCheeku/Vector-Space-Explorer](https://github.com/MrCheeku/Vector-Space-Explorer).
 
-For GitHub Pages, the repository root must contain `index.html`. In **Settings → Pages**, choose **Deploy from a branch**, branch `main`, and folder `/(root)`. GitHub Pages hosts the static JavaScript preview only; it does not run the Python desktop or Streamlit applications.
+For GitHub Pages, the repository root must contain `index.html`. In **Settings → Pages → Build and deployment**, set the source to **GitHub Actions**. The repository workflow runs the Python tests and static-preview syntax check, then deploys the static preview after both checks pass. The published URL is [https://mrcheeku.github.io/Vector-Space-Explorer/](https://mrcheeku.github.io/Vector-Space-Explorer/). GitHub Pages hosts the static JavaScript preview only; it does not run the Python desktop or Streamlit applications.
 
 If starting from the supplied ZIP, upload the contents of its inner `vector_space_explorer` folder to the repository root, not the enclosing folder.
 
