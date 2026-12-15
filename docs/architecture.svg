@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">Vector Space Explorer architecture</title>
+<desc id="desc">Desktop and Streamlit interfaces share a Python exact-arithmetic backend, with separate plotting, verification and tests. The static HTML preview is a separate JavaScript implementation.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081226"/><stop offset="1" stop-color="#102247"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#38e1ff"/></marker>
+  <style>
+    .h{font:700 27px system-ui,sans-serif;fill:#fff}.sub{font:16px system-ui,sans-serif;fill:#a9b6cc}
+    .box{fill:#102247;stroke:#38e1ff;stroke-width:2;rx:16}.box2{fill:#0d1b37;stroke:#7293c8;stroke-width:1.6;rx:14}
+    .t{font:700 20px system-ui,sans-serif;fill:#fff}.s{font:15px system-ui,sans-serif;fill:#c6d5ef}
+    .line{fill:none;stroke:#38e1ff;stroke-width:2.5;marker-end:url(#arrow)}.dash{stroke-dasharray:8 7}
+  </style>
+</defs>
+<rect width="1200" height="680" rx="24" fill="url(#bg)"/>
+<text x="600" y="55" text-anchor="middle" class="h">Vector Space Explorer — Architecture</text>
+<text x="600" y="84" text-anchor="middle" class="sub">Three interfaces, one Python calculation engine for the two Python applications</text>
+<rect x="55" y="135" width="300" height="135" class="box"/>
+<text x="205" y="176" text-anchor="middle" class="t">Desktop application</text><text x="205" y="207" text-anchor="middle" class="s">main.py · PySide6</text><text x="205" y="234" text-anchor="middle" class="s">10 sections</text>
+<rect x="450" y="135" width="300" height="135" class="box"/>
+<text x="600" y="176" text-anchor="middle" class="t">Browser application</text><text x="600" y="207" text-anchor="middle" class="s">web_app.py · Streamlit</text><text x="600" y="234" text-anchor="middle" class="s">8 tabs</text>
+<rect x="845" y="135" width="300" height="135" class="box2"/>
+<text x="995" y="176" text-anchor="middle" class="t">Static web preview</text><text x="995" y="207" text-anchor="middle" class="s">index.html · JavaScript</text><text x="995" y="234" text-anchor="middle" class="s">Separate implementation</text>
+<path d="M205 270 V320 H600 V350" class="line"/><path d="M600 270 V350" class="line"/>
+<rect x="300" y="350" width="600" height="145" class="box"/>
+<text x="600" y="393" text-anchor="middle" class="t">Python calculation backend · backend.py</text>
+<text x="600" y="426" text-anchor="middle" class="s">Fraction arithmetic · RREF · pivots · rank · basis · span</text>
+<text x="600" y="454" text-anchor="middle" class="s">Determinant · dependence relations · optional A c = b</text>
+<path d="M600 495 V535 H205 V565" class="line"/><path d="M600 495 V565" class="line"/><path d="M600 535 H995 V565" class="line"/>
+<rect x="55" y="565" width="300" height="85" class="box2"/><text x="205" y="600" text-anchor="middle" class="t">plotting.py</text><text x="205" y="627" text-anchor="middle" class="s">Matplotlib 2D / 3D</text>
+<rect x="450" y="565" width="300" height="85" class="box2"/><text x="600" y="600" text-anchor="middle" class="t">verification.py</text><text x="600" y="627" text-anchor="middle" class="s">Selected NumPy / SymPy checks</text>
+<rect x="845" y="565" width="300" height="85" class="box2"/><text x="995" y="600" text-anchor="middle" class="t">test_app.py</text><text x="995" y="627" text-anchor="middle" class="s">Python backend unit tests</text>
+<path d="M995 270 V315 H1085 V350" class="line dash"/><text x="1080" y="335" text-anchor="end" class="sub">No Python backend connection</text>
+</svg>
