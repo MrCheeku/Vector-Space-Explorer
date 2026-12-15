@@ -197,7 +197,6 @@ Vector-Space-Explorer/
 |:--|:--|
 | [Project report](docs/PROJECT_REPORT.md) | Mathematical background, algorithms, worked example, testing and limitations |
 | [Implementation notes](docs/IMPLEMENTATION_NOTES.md) | Verification scope and differences between interfaces |
-| [Original project prompt](PROMPT.md) | Initial project brief and requirements |
 | [Architecture diagram](docs/architecture.svg) | Visual overview of the application structure |
 
 ## ☁ Deployment
