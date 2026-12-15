@@ -33,7 +33,7 @@ let dim=2,vecs=[['1','2'],['2','4']],tab=0,step=0,yaw=.7,pit=.45,zoom=1,recent=[
 const $=id=>document.getElementById(id);
 const gcd=(a,b)=>b?gcd(b,a%b):(a<0n?-a:a);
 const F=(n,d=1n)=>{if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}};
-const sub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>F(a.n*b.n,a.d*b.d),div=(a,b)=>F(a.n*b.d,a.d*b.d),neg=a=>F(-a.n,a.d);
+const sub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>F(a.n*b.n,a.d*b.d),div=(a,b)=>F(a.n*b.d,a.d*b.n),neg=a=>F(-a.n,a.d);
 const S=a=>a.d===1n?''+a.n:a.n+'/'+a.d,num=a=>Number(a.n)/Number(a.d);
 function parse(s){s=s.trim();if(!s||s.length>15)return null;let m=s.match(/^([+-]?\d+)\/([+-]?\d+)$/);if(m)return BigInt(m[2])?F(BigInt(m[1]),BigInt(m[2])):null;
 m=s.match(/^([+-]?)(\d*)\.?(\d*)$/);if(!m||!(m[2]+m[3]))return null;const v=BigInt(m[2]+m[3]);return F(m[1]==='-'?-v:v,10n**BigInt(m[3].length))}
