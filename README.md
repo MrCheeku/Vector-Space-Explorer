@@ -137,7 +137,7 @@ Vector-Space-Explorer/
 ├── docs/
 │   ├── architecture.svg
 │   ├── IMPLEMENTATION_NOTES.md
-│   └── Vector_Space_Explorer_Report.docx
+│   └── PROJECT_REPORT.md
 ├── backend.py
 ├── index.html
 ├── main.py
@@ -158,7 +158,7 @@ The desktop and Streamlit interfaces share the Python backend. The static HTML p
 
 ## Documentation
 
-- [Academic project report](docs/Vector_Space_Explorer_Report.docx)
+- [Project report](docs/PROJECT_REPORT.md)
 - [Implementation notes and known limitations](docs/IMPLEMENTATION_NOTES.md)
 - [Original project prompt](PROMPT.md)
 
