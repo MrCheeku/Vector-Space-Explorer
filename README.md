@@ -155,7 +155,6 @@ Vector-Space-Explorer/
 ├── index.html
 ├── main.py
 ├── plotting.py
-├── PROMPT.md
 ├── requirements-desktop.txt
 ├── requirements.txt
 ├── test_app.py
