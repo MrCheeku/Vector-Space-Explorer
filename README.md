@@ -1,133 +1,173 @@
 <div align="center">
 
-# Vector Space Explorer
+<img src="docs/readme-banner.svg" alt="Vector Space Explorer — Linear Algebra Project" width="100%">
 
-**Explore span, linear independence, basis, and dimension in \(\mathbb{R}^2\) and \(\mathbb{R}^3\).**
+<p>
+  <strong>An interactive learning tool for exploring vector spaces in R² and R³.</strong>
+  <br>
+  Span · Linear Independence · Basis · Dimension
+</p>
 
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
-[![Tests](https://github.com/MrCheeku/Vector-Space-Explorer/actions/workflows/tests.yml/badge.svg)](https://github.com/MrCheeku/Vector-Space-Explorer/actions/workflows/tests.yml)
-[![License: not specified](https://img.shields.io/badge/License-not%20specified-lightgrey.svg)](#license)
+<p>
+  <a href="https://github.com/MrCheeku/Vector-Space-Explorer/actions/workflows/tests.yml">
+    <img src="https://github.com/MrCheeku/Vector-Space-Explorer/actions/workflows/tests.yml/badge.svg" alt="Project checks">
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/Interfaces-Desktop%20%7C%20Web%20%7C%20Static-2563EB" alt="Desktop, web and static interfaces">
+  <img src="https://img.shields.io/badge/Math-Exact%20Fractions-0F766E" alt="Exact fraction arithmetic">
+</p>
 
-A Linear Algebra academic project featuring exact-rational calculations, step-by-step row reduction, 2D/3D visualizations, and selected independent checks.
+<p>
+  <a href="#-overview">Overview</a> ·
+  <a href="#-features">Features</a> ·
+  <a href="#-get-started">Get started</a> ·
+  <a href="#-documentation">Documentation</a>
+</p>
 
 </div>
 
 ---
 
-## Overview
+## ✦ Overview
 
-Vector Space Explorer helps students investigate four central Linear Algebra questions:
+**Vector Space Explorer** is a Linear Algebra project designed to make fundamental vector-space concepts easier to understand through calculations, row-reduction steps, and visualizations.
 
-- What is the span of a given set of vectors?
-- Are the vectors linearly independent or dependent?
-- Which original input vectors form a basis for the span?
-- What is the dimension of the span?
+It helps answer four essential questions:
 
-The Python backend implements the main calculations using Python's `fractions.Fraction`. NumPy and SymPy are used by a separate verification module; they do not generate the application's primary answers.
-
-## Interfaces
-
-| Interface | Entry point | What it provides |
-|---|---|---|
-| Desktop application | `main.py` | PySide6 interface with 10 sections, row-operation navigation, plots, and verification output |
-| Browser application | `web_app.py` | Streamlit interface with 8 tabs, the shared Python backend, plots, and verification output |
-| Static preview | `index.html` | Standalone JavaScript preview suitable for static hosting such as GitHub Pages |
-
-The three interfaces are not feature-identical. The static preview is a separate JavaScript implementation: it currently accepts up to 6 vectors and does not include the optional `A c = b` membership calculation. The Python backend accepts up to 8 vectors.
-
-## Features
-
-- Exact rational input such as `3/4`, `-2`, and `0.5`.
-- Gaussian elimination and reduced row echelon form (RREF).
-- Pivot-column and rank detection.
-- Linear independence/dependence and dependence relations.
-- Basis selection from the **original input vectors** at pivot columns.
-- Span classification as the origin, a line, a plane, or the full space (as appropriate for the selected dimension).
-- Cofactor expansion for determinants of square matrices.
-- Optional `A c = b` solving in the Python interfaces, including inconsistent-system detection.
-- Recorded row operations and 2D/3D vector/span plots.
-- Separate NumPy/SymPy checks for selected outputs.
-
-## Example
-
-For the vectors
-
-\[
-v_1=(1,2), \qquad v_2=(2,4)
-\]
-
-in \(\mathbb{R}^2\):
-
-| Result | Output |
+| Concept | What it tells you |
 |---|---|
-| Rank | 1 |
-| Linear independence | Dependent |
-| Dependence relation | \(v_2=2v_1\) |
+| **Span** | Which vectors can be reached through linear combinations? |
+| **Linear independence** | Does every vector contribute a new direction? |
+| **Basis** | Which original vectors form an independent spanning set? |
+| **Dimension** | How many vectors are needed to describe the span? |
+
+The Python calculation engine uses `fractions.Fraction` for exact rational arithmetic. NumPy and SymPy are used separately to cross-check selected results; they do not generate the application's primary answers.
+
+## ✧ Interfaces
+
+Choose the interface that fits the way you want to explore the project.
+
+| Interface | Technology | Entry point |
+|:--|:--|:--|
+| **Desktop app** | Python · PySide6 | `main.py` |
+| **Browser app** | Python · Streamlit | `web_app.py` |
+| **Static preview** | HTML · JavaScript | `index.html` |
+
+> [!NOTE]
+> These interfaces are not feature-identical. The desktop and Streamlit applications share the Python backend, which supports up to **8 vectors** and the optional (Ac=b) membership calculation. The independent static preview supports up to **6 vectors** and does not include the optional (Ac=b) check.
+
+## ✦ Features
+
+- **Exact rational input** — enter values such as `3/4`, `-2`, or `0.5`.
+- **Gaussian elimination and RREF** — inspect the reduced matrix and recorded row operations.
+- **Rank and pivot detection** — identify pivot columns and the dimension of the span.
+- **Independence analysis** — detect dependent vectors and show dependence relations.
+- **Basis selection** — select basis vectors from the original input columns.
+- **Span classification** — identify the origin, a line, a plane, or the full space.
+- **Determinants** — calculate square-matrix determinants using cofactor expansion.
+- **Membership check** — solve (Ac=b) and detect inconsistent systems in the Python interfaces.
+- **2D and 3D plots** — visualize input vectors and their span.
+- **Independent checks** — compare selected results with NumPy and SymPy.
+
+## ⌁ A quick mathematical example
+
+Consider two vectors in (mathbb{R}^2):
+
+[
+v_1=(1,2), qquad v_2=(2,4)
+]
+
+Since (v_2=2v_1), the vectors point in the same direction.
+
+| Result | Answer |
+|:--|:--|
+| Rank | **1** |
+| Independence | **Dependent** |
 | Span | A line through the origin |
-| Basis | \(\{(1,2)\}\) |
-| Dimension of the span | 1 |
+| Basis | ({(1,2)}) |
+| Dimension | **1** |
 
-For \(b=(1,1)\), the Python application identifies that \(b\) is not in the span because the augmented system is inconsistent.
+For (b=(1,1)), the Python application identifies that (b) is not in this span because the augmented system is inconsistent.
 
-## Requirements
+## ⚙ Get started
 
-- Python **3.12** is the version recorded as tested in the project report.
-- Python 3.11 is the intended minimum, but 3.11 has not yet been tested in this submission.
-- `requirements.txt` installs the browser-app and mathematical dependencies.
-- `requirements-desktop.txt` installs those dependencies plus PySide6.
+### 1. Clone the repository
 
-## Run locally (Windows PowerShell)
-
-```powershell
+```bash
 git clone https://github.com/MrCheeku/Vector-Space-Explorer.git
 cd Vector-Space-Explorer
+```
 
+### 2. Create a virtual environment
+
+**Windows PowerShell**
+
+```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
+```
 
-# Desktop application
+**macOS / Linux**
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+```
+
+### 3. Launch an interface
+
+<details>
+<summary><strong>Desktop application · PySide6</strong></summary>
+
+Install the desktop dependencies and run:
+
+```bash
 pip install -r requirements-desktop.txt
 python main.py
 ```
 
-### Run the browser application
+</details>
 
-From the activated environment:
+<details>
+<summary><strong>Browser application · Streamlit</strong></summary>
 
-```powershell
+Install the browser dependencies and run:
+
+```bash
 pip install -r requirements.txt
 streamlit run web_app.py
 ```
 
-Streamlit will print a local URL in the terminal and open the app in your browser.
+Streamlit prints the local address in the terminal and opens the application in your browser.
 
-### Run the tests
+</details>
 
-```powershell
+<details>
+<summary><strong>Static preview · HTML</strong></summary>
+
+Open `index.html` in a modern browser. It runs as a standalone JavaScript preview and does not require the Python environment.
+
+</details>
+
+### 4. Run the tests
+
+```bash
 python -m unittest discover -v
 ```
 
-The current test suite covers eight required matrix cases, consistent and inconsistent systems, input validation, the plain-English meaning helper, and selected verification results. It tests the Python backend; it does **not** automate desktop/browser navigation or visual plot rendering.
+The unit tests cover eight required matrix cases, selected consistent and inconsistent systems, input validation, the meaning helper, and selected verification results. They test the Python backend; they do **not** automate desktop/browser navigation or visual plot rendering.
 
-## Deploy the static preview with GitHub Pages
+## ◈ Architecture
 
-1. Open the repository's **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch `main` and folder `/(root)`.
-4. Save the settings.
+The two Python interfaces share the same calculation engine. The static preview is a separate JavaScript implementation.
 
-Make sure `index.html` is in the repository root. The preview URL will follow this pattern:
+<div align="center">
+  <img src="docs/architecture.svg" alt="Vector Space Explorer architecture diagram" width="92%">
+</div>
 
-`https://MrCheeku.github.io/Vector-Space-Explorer/`
-
-GitHub Pages serves the static JavaScript preview only. It does not run `main.py` or `web_app.py`.
-
-## Deploy the Python browser application
-
-Deploy `web_app.py` using [Streamlit Community Cloud](https://streamlit.io/cloud) or another compatible Streamlit host. Select this repository and set `web_app.py` as the application entry point. Use `requirements.txt` for dependencies; it intentionally does not install PySide6.
-
-## Project structure
+## ◫ Project structure
 
 ```text
 Vector-Space-Explorer/
@@ -137,7 +177,8 @@ Vector-Space-Explorer/
 ├── docs/
 │   ├── architecture.svg
 │   ├── IMPLEMENTATION_NOTES.md
-│   └── PROJECT_REPORT.md
+│   ├── PROJECT_REPORT.md
+│   └── readme-banner.svg
 ├── backend.py
 ├── index.html
 ├── main.py
@@ -150,35 +191,61 @@ Vector-Space-Explorer/
 └── web_app.py
 ```
 
-## Architecture
+## ▤ Documentation
 
-![Project architecture](docs/architecture.svg)
+| Resource | Description |
+|:--|:--|
+| [Project report](docs/PROJECT_REPORT.md) | Mathematical background, algorithms, worked example, testing and limitations |
+| [Implementation notes](docs/IMPLEMENTATION_NOTES.md) | Verification scope and differences between interfaces |
+| [Original project prompt](PROMPT.md) | Initial project brief and requirements |
+| [Architecture diagram](docs/architecture.svg) | Visual overview of the application structure |
 
-The desktop and Streamlit interfaces share the Python backend. The static HTML preview is a separate JavaScript implementation and does not call the Python files.
+## ☁ Deployment
 
-## Documentation
+**Static preview — GitHub Pages**
 
-- [Project report](docs/PROJECT_REPORT.md)
-- [Implementation notes and known limitations](docs/IMPLEMENTATION_NOTES.md)
-- [Original project prompt](PROMPT.md)
+1. Open **Settings → Pages** in this repository.
+2. Choose **Deploy from a branch**.
+3. Select `main` and the `/(root)` folder.
+4. Save the settings.
 
-## Known limitations
+Ensure that `index.html` remains in the repository root. GitHub Pages serves the static JavaScript preview only; it does not run the Python desktop or Streamlit applications.
 
-- The Python backend supports only \(\mathbb{R}^2\) and \(\mathbb{R}^3\), with a maximum of 8 input vectors.
-- The static HTML preview has a 6-vector limit and does not implement the optional `A c = b` check.
-- The verification status covers only the checks implemented in `verification.py`; it is not proof that every displayed result has been independently checked.
-- The “Understand the Mathematics” notes appear on selected mathematical views, not every module requested in the original prompt.
-- Automated tests cover backend behaviour, not full UI workflows.
-- Python 3.11 compatibility has not yet been confirmed by a test run.
+**Browser application — Streamlit Community Cloud**
 
-See [IMPLEMENTATION_NOTES.md](docs/IMPLEMENTATION_NOTES.md) for the detailed verification scope and differences between interfaces.
+Deploy `web_app.py` through [Streamlit Community Cloud](https://streamlit.io/cloud), selecting this repository and `requirements.txt` for dependencies. The desktop-only PySide6 package is intentionally kept in `requirements-desktop.txt`.
+
+## ◇ Known limitations
+
+- The Python backend supports (mathbb{R}^2) and (mathbb{R}^3), with a maximum of 8 input vectors.
+- The static preview supports up to 6 vectors and does not implement the optional (Ac=b) check.
+- The verification status covers only the checks implemented in `verification.py`; it does not independently verify every displayed result.
+- “Understand the Mathematics” notes appear on selected desktop views, not every module requested in the original prompt.
+- Automated tests cover backend behaviour, not full interface workflows or visual plot rendering.
+- Python 3.12 is the version recorded as tested. Python 3.11 is the intended minimum but has not yet been confirmed by a test run.
+
+See [Implementation Notes](docs/IMPLEMENTATION_NOTES.md) for the detailed verification scope and interface differences.
 
 ## Team
 
-**Group 6 — Linear Algebra**
+<div align="center">
 
-Anus Faisal · Akmal · Amna
+**Group 6 · Linear Algebra**
+
+Anus Faisal&nbsp; · &nbsp;Akmal&nbsp; · &nbsp;Amna
+
+</div>
 
 ## License
 
-No open-source license has been added. The repository is public for viewing and academic review; public visibility alone does not grant permission to reuse, modify, or redistribute the code. Confirm the team's preferred license before adding one.
+No open-source license has been added yet. The repository is public for viewing and academic review; public visibility alone does not grant permission to reuse, modify, or redistribute the code. Confirm the team's preferred license before adding one.
+
+---
+
+<div align="center">
+
+**Vector Space Explorer** · An academic project by Group 6
+
+<sub>Built to make Linear Algebra more understandable, one vector at a time.</sub>
+
+</div>
