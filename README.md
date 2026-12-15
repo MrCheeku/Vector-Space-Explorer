@@ -203,12 +203,18 @@ Vector-Space-Explorer/
 
 **Static preview — GitHub Pages**
 
-1. Open **Settings → Pages** in this repository.
-2. Choose **Deploy from a branch**.
-3. Select `main` and the `/(root)` folder.
-4. Save the settings.
+The repository includes a GitHub Actions deployment workflow. To enable it for the first time:
 
-Ensure that `index.html` remains in the repository root. GitHub Pages serves the static JavaScript preview only; it does not run the Python desktop or Streamlit applications.
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Keep `index.html` in the repository root.
+4. Push a commit to `main`, or run **Project checks** manually from the Actions tab.
+
+The workflow runs the Python tests and static-preview syntax check first. If both pass, it publishes the static HTML preview to:
+
+[`https://mrcheeku.github.io/Vector-Space-Explorer/`](https://mrcheeku.github.io/Vector-Space-Explorer/)
+
+GitHub Pages serves the static JavaScript preview only; it does not run the Python desktop or Streamlit applications. The first publication may take a short time to become available.
 
 **Browser application — Streamlit Community Cloud**
 
