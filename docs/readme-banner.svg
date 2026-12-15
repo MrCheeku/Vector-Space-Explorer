@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+<title id="title">Vector Space Explorer</title>
+<desc id="desc">A dark navy technical banner with a cyan three-dimensional vector grid and the Vector Space Explorer project title.</desc>
+<defs>
+  <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#071226"/>
+    <stop offset=".55" stop-color="#10264a"/>
+    <stop offset="1" stop-color="#071226"/>
+  </linearGradient>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#38e1ff" stop-opacity=".85"/>
+    <stop offset="1" stop-color="#648cff" stop-opacity=".18"/>
+  </linearGradient>
+  <radialGradient id="glow">
+    <stop offset="0" stop-color="#38e1ff" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#38e1ff" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="1280" height="360" rx="26" fill="url(#background)"/>
+<circle cx="1010" cy="177" r="240" fill="url(#glow)"/>
+<g fill="none" stroke="url(#line)" stroke-width="1.4" opacity=".72">
+  <path d="M760 55 L1095 55 L1245 145 L910 145 Z M760 95 L1095 95 L1245 185 L910 185 Z M760 135 L1095 135 L1245 225 L910 225 Z M760 175 L1095 175 L1245 265 L910 265 Z M760 215 L1095 215 L1245 305 L910 305 Z"/>
+  <path d="M760 55 L760 215 M827 55 L827 215 M894 55 L894 215 M961 55 L961 215 M1028 55 L1028 215 M1095 55 L1095 215 M1125 73 L1125 233 M1155 91 L1155 251 M1185 109 L1185 269 M1215 127 L1215 287"/>
+</g>
+<g fill="none" stroke="#38e1ff" stroke-width="3" stroke-linecap="round" opacity=".95">
+  <path d="M930 260 L930 95 M930 260 L1150 260 M930 260 L836 205"/>
+  <path d="M930 95 L920 113 M930 95 L940 113 M1150 260 L1132 250 M1150 260 L1132 270 M836 205 L856 205 M836 205 L844 222"/>
+</g>
+<g fill="#38e1ff">
+  <circle cx="930" cy="95" r="5"/><circle cx="1150" cy="260" r="5"/><circle cx="836" cy="205" r="5"/>
+</g>
+<g fill="#dbeafe" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <text x="82" y="128" font-size="17" font-weight="700" letter-spacing="4" fill="#38e1ff">LINEAR ALGEBRA PROJECT</text>
+  <text x="78" y="195" font-size="54" font-weight="750" letter-spacing="-1.5">Vector Space</text>
+  <text x="78" y="254" font-size="54" font-weight="750" letter-spacing="-1.5">Explorer</text>
+  <text x="82" y="300" font-size="19" fill="#a9bfdc">Span · Independence · Basis · Dimension</text>
+</g>
+<path d="M82 322 H400" stroke="#38e1ff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+</svg>
