@@ -1,21 +1,17 @@
-"""Streamlit entry point: run with `streamlit run streamlit_app.py`.
-
-This browser interface reuses the project's shared exact-rational backend.
-"""
+""""Streamlit entry point: run with `streamlit run streamlit_app.py`."""
 
 import streamlit as st
-from matplotlib.figure import Figure
 
 from backend import analyse, parse_vector, fmt, meaning
 from verification import verify
-from plotting import draw_span
+from streamlit_plotting import build_span_figure
 
 
 EXAMPLES = {
-    "Dependent pair in R2": (2, "1, 2\n2, 4", "1, 1"),
-    "Plane in R3": (3, "1, 0, 0\n0, 1, 0", "2, 3, 0"),
-    "Standard basis of R3": (3, "1, 0, 0\n0, 1, 0\n0, 0, 1", ""),
-    "Three vectors in R2": (2, "1, 0\n0, 1\n1, 1", ""),
+    "Dependent pair in R2": (2, "1, 2\\n2, 4", "1, 1"),
+    "Plane in R3": (3, "1, 0, 0\\n0, 1, 0", "2, 3, 0"),
+    "Standard basis of R3": (3, "1, 0, 0\\n0, 1, 0\\n0, 0, 1", ""),
+    "Three vectors in R2": (2, "1, 0\\n0, 1\\n1, 1", ""),
 }
 
 
@@ -74,9 +70,7 @@ tabs = st.tabs(
 
 with tabs[0]:
     st.subheader(result["span"])
-    st.write(
-        f"Rank and dimension: {result['rank']}. {meaning(result)}"
-    )
+    st.write(f"Rank and dimension: {result['rank']}. {meaning(result)}")
 
 with tabs[1]:
     if result["independent"]:
@@ -86,9 +80,7 @@ with tabs[1]:
     else:
         st.warning("Dependent")
         st.write("At least one vector is a combination of the others.")
-        st.write(
-            "Dependence relations: " + "; ".join(result["relations"])
-        )
+        st.write("Dependence relations: " + "; ".join(result["relations"]))
 
 with tabs[2]:
     st.write("Basis (original vectors at pivot columns):")
@@ -100,8 +92,8 @@ with tabs[2]:
 
 with tabs[3]:
     st.code(
-        f"Matrix:\n{fmt(result['A'])}\n\n"
-        f"RREF:\n{fmt(result['R'])}"
+        f"Matrix:\\n{fmt(result['A'])}\\n\\n"
+        f"RREF:\\n{fmt(result['R'])}"
     )
     pivot_columns = [pivot + 1 for pivot in result["pivots"]]
     st.write(
@@ -110,30 +102,32 @@ with tabs[3]:
     )
 
 with tabs[4]:
-    figure = Figure()
-    draw_span(figure, result)
-    st.pyplot(figure)
+    st.caption(
+        "Interactive vector-space view. Drag to rotate in 3D, scroll to zoom, "
+        "and use the plot controls to pan or reset the camera."
+    )
+    st.plotly_chart(
+        build_span_figure(result),
+        use_container_width=True,
+        theme="streamlit",
+        config={"displaylogo": False, "scrollZoom": True, "responsive": True},
+    )
 
 with tabs[5]:
-    st.code("Initial matrix:\n" + fmt(result["A"]))
-
+    st.code("Initial matrix:\\n" + fmt(result["A"]))
     for operation, matrix in result["steps"]:
-        st.code(operation + "\n" + fmt(matrix))
-
+        st.code(operation + "\\n" + fmt(matrix))
     if result["det"] is not None:
-        cofactor_steps = "\n".join(result["cofactors"])
         st.code(
-            "Cofactor expansion\n"
-            + cofactor_steps
-            + f"\ndeterminant = {result['det']}"
+            "Cofactor expansion\\n"
+            + "\\n".join(result["cofactors"])
+            + f"\\ndeterminant = {result['det']}"
         )
-
     system = result["system"]
     if system:
         st.write("Is b in the span? Solve Ac = b:")
         for operation, matrix in system["steps"]:
-            st.code(operation + "\n" + fmt(matrix))
-
+            st.code(operation + "\\n" + fmt(matrix))
         if system["consistent"]:
             st.success(
                 f"b is in the span: c = {format_vector(system['solution'])}"
