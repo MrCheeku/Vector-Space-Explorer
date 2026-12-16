@@ -31,7 +31,7 @@ def _add_2d_vectors(fig, vectors):
         fig.add_trace(go.Scatter(
             x=[0, x], y=[0, y], mode="lines+markers+text",
             line=dict(color=color, width=3),
-            marker=dict(size=[0, 8], color=color, symbol=["circle", "arrow"]),
+            marker=dict(size=[0, 8], color=color, symbol="circle"),
             text=["", f"v{index + 1}"], textposition="top right",
             name=f"v{index + 1} = ({x:g}, {y:g})",
             hovertemplate=f"v{index + 1}<br>x: %{{x:.4g}}<br>y: %{{y:.4g}}<extra></extra>",
