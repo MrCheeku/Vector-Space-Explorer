@@ -13,7 +13,7 @@ EX = {
 st.set_page_config(page_title="Vector Space Explorer", layout="wide")
 st.title("Vector Space Explorer")
 st.caption("Span | Linear Independence | Basis | Dimension. Group 6: Anus Faisal, Akmal, Amna")
-name = st.sidebar.selectbox("Load an example", list(EX))
+name = st.sidebar.selectbox("Load an example", list(EX), index=1)
 dim, default_text, default_b = EX[name]
 st.sidebar.write(f"Space: R{dim}")
 vectors_text = st.text_area("Vectors, one per line", default_text, key="v" + name, height=140)
