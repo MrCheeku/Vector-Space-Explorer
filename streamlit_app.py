@@ -27,7 +27,7 @@ st.caption(
     "Group 6: Anus Faisal, Akmal, Amna"
 )
 
-example_name = st.sidebar.selectbox("Load an example", list(EXAMPLES))
+example_name = st.sidebar.selectbox("Load an example", list(EXAMPLES), index=1)
 dimension, default_vectors, default_target = EXAMPLES[example_name]
 st.sidebar.write(f"Space: R{dimension}")
 
