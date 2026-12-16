@@ -1,4 +1,4 @@
-""""Streamlit entry point: run with `streamlit run streamlit_app.py`."""
+"""Streamlit entry point: run with `streamlit run streamlit_app.py`."""
 
 import streamlit as st
 
@@ -8,10 +8,10 @@ from streamlit_plotting import build_span_figure
 
 
 EXAMPLES = {
-    "Dependent pair in R2": (2, "1, 2\\n2, 4", "1, 1"),
-    "Plane in R3": (3, "1, 0, 0\\n0, 1, 0", "2, 3, 0"),
-    "Standard basis of R3": (3, "1, 0, 0\\n0, 1, 0\\n0, 0, 1", ""),
-    "Three vectors in R2": (2, "1, 0\\n0, 1\\n1, 1", ""),
+    "Dependent pair in R2": (2, "1, 2\n2, 4", "1, 1"),
+    "Plane in R3": (3, "1, 0, 0\n0, 1, 0", "2, 3, 0"),
+    "Standard basis of R3": (3, "1, 0, 0\n0, 1, 0\n0, 0, 1", ""),
+    "Three vectors in R2": (2, "1, 0\n0, 1\n1, 1", ""),
 }
 
 
@@ -92,8 +92,8 @@ with tabs[2]:
 
 with tabs[3]:
     st.code(
-        f"Matrix:\\n{fmt(result['A'])}\\n\\n"
-        f"RREF:\\n{fmt(result['R'])}"
+        f"Matrix:\n{fmt(result['A'])}\n\n"
+        f"RREF:\n{fmt(result['R'])}"
     )
     pivot_columns = [pivot + 1 for pivot in result["pivots"]]
     st.write(
@@ -114,20 +114,20 @@ with tabs[4]:
     )
 
 with tabs[5]:
-    st.code("Initial matrix:\\n" + fmt(result["A"]))
+    st.code("Initial matrix:\n" + fmt(result["A"]))
     for operation, matrix in result["steps"]:
-        st.code(operation + "\\n" + fmt(matrix))
+        st.code(operation + "\n" + fmt(matrix))
     if result["det"] is not None:
         st.code(
-            "Cofactor expansion\\n"
-            + "\\n".join(result["cofactors"])
-            + f"\\ndeterminant = {result['det']}"
+            "Cofactor expansion\n"
+            + "\n".join(result["cofactors"])
+            + f"\ndeterminant = {result['det']}"
         )
     system = result["system"]
     if system:
         st.write("Is b in the span? Solve Ac = b:")
         for operation, matrix in system["steps"]:
-            st.code(operation + "\\n" + fmt(matrix))
+            st.code(operation + "\n" + fmt(matrix))
         if system["consistent"]:
             st.success(
                 f"b is in the span: c = {format_vector(system['solution'])}"
