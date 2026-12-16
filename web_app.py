@@ -1,14 +1,14 @@
-""""Browser version: streamlit run web_app.py (shared exact backend)."""
+"""Browser version: streamlit run web_app.py (shared exact backend)."""
 import streamlit as st
 from backend import analyse, parse_vector, fmt, meaning
 from verification import verify
 from streamlit_plotting import build_span_figure
 
 EX = {
-    "Dependent pair in R2": (2, "1, 2\\n2, 4", "1, 1"),
-    "Plane in R3": (3, "1, 0, 0\\n0, 1, 0", "2, 3, 0"),
-    "Standard basis of R3": (3, "1, 0, 0\\n0, 1, 0\\n0, 0, 1", ""),
-    "Three vectors in R2": (2, "1, 0\\n0, 1\\n1, 1", ""),
+    "Dependent pair in R2": (2, "1, 2\n2, 4", "1, 1"),
+    "Plane in R3": (3, "1, 0, 0\n0, 1, 0", "2, 3, 0"),
+    "Standard basis of R3": (3, "1, 0, 0\n0, 1, 0\n0, 0, 1", ""),
+    "Three vectors in R2": (2, "1, 0\n0, 1\n1, 1", ""),
 }
 st.set_page_config(page_title="Vector Space Explorer", layout="wide")
 st.title("Vector Space Explorer")
@@ -43,22 +43,22 @@ with tabs[2]:
     st.write("Basis (original vectors at pivot columns):")
     st.write(", ".join(f"v{p+1} = {vector_text(result['vectors'][p])}" for p in result["pivots"]) or "Empty set")
 with tabs[3]:
-    st.code(f"Matrix:\\n{fmt(result['A'])}\\n\\nRREF:\\n{fmt(result['R'])}")
+    st.code(f"Matrix:\n{fmt(result['A'])}\n\nRREF:\n{fmt(result['R'])}")
     st.write(f"Pivot columns: {[p+1 for p in result['pivots']]}. Rank = dimension = {result['rank']} (maximum {dim}).")
 with tabs[4]:
     st.caption("Drag to rotate the 3D scene, scroll to zoom, and use the plot toolbar to pan or reset the camera.")
     st.plotly_chart(build_span_figure(result), use_container_width=True, config={"displaylogo": False, "scrollZoom": True, "responsive": True})
 with tabs[5]:
-    st.code("Initial matrix:\\n" + fmt(result["A"]))
+    st.code("Initial matrix:\n" + fmt(result["A"]))
     for operation, matrix in result["steps"]:
-        st.code(operation + "\\n" + fmt(matrix))
+        st.code(operation + "\n" + fmt(matrix))
     if result["det"] is not None:
-        st.code("Cofactor expansion\\n" + "\\n".join(result["cofactors"]) + f"\\ndeterminant = {result['det']}")
+        st.code("Cofactor expansion\n" + "\n".join(result["cofactors"]) + f"\ndeterminant = {result['det']}")
     system = result["system"]
     if system:
         st.write("Is b in the span? Solve Ac = b:")
         for operation, matrix in system["steps"]:
-            st.code(operation + "\\n" + fmt(matrix))
+            st.code(operation + "\n" + fmt(matrix))
         if system["consistent"]:
             st.success(f"b is in the span: c = {vector_text(system['solution'])}")
         else:
